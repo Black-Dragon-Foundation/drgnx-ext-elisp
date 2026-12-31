@@ -1,0 +1,26 @@
+# elisp: a built-in language pack (docs/develop/packs.md)
+schema = 1
+summary = "Emacs Lisp language support"
+
+[files]
+extensions = ["el"]
+shebangs = ["^emacs"]
+
+[[grammars]]
+name = "elisp"
+repo = "https://github.com/Wilfred/tree-sitter-elisp"
+commit = "0cbf0906d9ee707c8c109422fba9cdd17ae13dcf"
+tree_sha256 = "798ffbaca76b6ab0076d04ab937bafa69740b41e29b495355c1c085fcc56a789"
+src = "src"
+required = true
+
+[hrafn]
+lang = "elisp"
+chunks = "queries/chunks.scm"
+docs = { members = ["docstring"], top = ["docstring"] }
+tests = ["-test.el"]
+helpers = ["lisp-forms"]
+
+# the signs of a comment (the command that comments lines)
+[comments]
+line = ";;"
